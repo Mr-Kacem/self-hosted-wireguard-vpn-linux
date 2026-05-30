@@ -254,6 +254,7 @@ self-hosted-wireguard-vpn-linux/
 │   ├── setup-client.md
 │   ├── vodafone-ipv6-host-exposure.md
 │   ├── troubleshooting.md
+│   ├── implementation-log.md
 │   └── security-notes.md
 ├── diagrams/
 └── screenshots/
