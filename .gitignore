@@ -1,0 +1,26 @@
+# WireGuard private material
+*.key
+*.conf.real
+*.conf.private
+*.qr
+*.png
+*.jpg
+*.jpeg
+
+# Sensitive local exports
+secrets/
+private/
+keys/
+qr-codes/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Do not commit real system configs
+etc-wireguard/

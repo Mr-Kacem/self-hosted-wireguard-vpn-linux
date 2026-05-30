@@ -1,0 +1,45 @@
+# WireGuard server configuration example
+# File location on the real system:
+# /etc/wireguard/wg0.conf
+#
+# WARNING:
+# Do not commit real private keys.
+# Do not commit real client public keys if you want to keep them private.
+# Replace all placeholder values before using this configuration.
+
+[Interface]
+# Internal VPN addresses assigned to the server.
+# IPv4: private WireGuard subnet
+# IPv6: unique local IPv6 subnet for the WireGuard tunnel
+Address = 10.66.66.1/24, fd42:42:42::1/64
+
+# WireGuard UDP listening port
+ListenPort = 51820
+
+# Server private key
+# Replace this with the real server private key on the actual machine.
+PrivateKey = <SERVER_PRIVATE_KEY>
+
+# IPv4 forwarding and NAT:
+# - allows traffic between wg0 and the external network interface
+# - masquerades VPN client IPv4 traffic through the external interface
+#
+# IPv6 forwarding and NAT66:
+# - allows IPv6 traffic between wg0 and the external network interface
+# - masquerades VPN client IPv6 traffic through the external interface
+#
+# Replace <EXTERNAL_INTERFACE> with your real external interface if different.
+# Examples: <EXTERNAL_INTERFACE>, enp4s0, eth0
+
+PostUp = iptables -A FORWARD -i wg0 -j ACCEPT; iptables -A FORWARD -o wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o <EXTERNAL_INTERFACE> -j MASQUERADE; ip6tables -A FORWARD -i wg0 -j ACCEPT; ip6tables -A FORWARD -o wg0 -j ACCEPT; ip6tables -t nat -A POSTROUTING -o <EXTERNAL_INTERFACE> -j MASQUERADE
+
+PostDown = iptables -D FORWARD -i wg0 -j ACCEPT; iptables -D FORWARD -o wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o <EXTERNAL_INTERFACE> -j MASQUERADE; ip6tables -D FORWARD -i wg0 -j ACCEPT; ip6tables -D FORWARD -o wg0 -j ACCEPT; ip6tables -t nat -D POSTROUTING -o <EXTERNAL_INTERFACE> -j MASQUERADE
+
+[Peer]
+# Example client: phone
+# Replace this with the real client public key.
+PublicKey = <CLIENT_PUBLIC_KEY>
+
+# Allowed VPN addresses for this client.
+# The client receives one IPv4 address and one IPv6 address inside the tunnel.
+AllowedIPs = 10.66.66.2/32, fd42:42:42::2/128

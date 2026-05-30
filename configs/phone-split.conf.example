@@ -1,0 +1,37 @@
+# WireGuard client configuration example: split tunnel
+#
+# Use case:
+# - Access the VPN server
+# - Access the home LAN
+# - Keep normal Internet traffic outside the VPN
+#
+# WARNING:
+# Do not commit real private keys.
+# Do not commit real endpoints.
+# Do not commit QR codes generated from real client configs.
+
+[Interface]
+# Client private key
+PrivateKey = <CLIENT_PRIVATE_KEY>
+
+# Client VPN IPv4 address
+Address = 10.66.66.2/32
+
+[Peer]
+# Server public key
+PublicKey = <SERVER_PUBLIC_KEY>
+
+# Public endpoint of the VPN server.
+# In this lab the endpoint was an IPv6 address exposed by the Vodafone Station.
+# Replace this with your real endpoint, for example:
+# Endpoint = [YOUR_PUBLIC_IPV6]:51820
+# Endpoint = your-dynamic-dns.example.com:51820
+Endpoint = [<VPN_SERVER_PUBLIC_IPV6>]:51820
+
+# Split tunnel:
+# - 10.66.66.0/24 = WireGuard VPN subnet
+# - 192.168.0.0/24 = example home LAN subnet
+AllowedIPs = 10.66.66.0/24, 192.168.0.0/24
+
+# Helps keep the connection alive behind NAT/mobile networks
+PersistentKeepalive = 25

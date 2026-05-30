@@ -1,0 +1,40 @@
+# WireGuard client configuration example: full tunnel IPv4 + IPv6
+#
+# Use case:
+# - Route all IPv4 traffic through the VPN server
+# - Route all IPv6 traffic through the VPN server
+# - Use the home internet connection as egress for both protocols
+#
+# WARNING:
+# Do not commit real private keys.
+# Do not commit real endpoints.
+# Do not commit QR codes generated from real client configs.
+
+[Interface]
+# Client private key
+PrivateKey = <CLIENT_PRIVATE_KEY>
+
+# Client VPN IPv4 and IPv6 addresses
+Address = 10.66.66.2/32, fd42:42:42::2/128
+
+# DNS servers used while the tunnel is active
+DNS = 1.1.1.1, 2606:4700:4700::1111
+
+[Peer]
+# Server public key
+PublicKey = <SERVER_PUBLIC_KEY>
+
+# Public endpoint of the VPN server.
+# Replace this with your real endpoint.
+#
+# Examples:
+# Endpoint = [YOUR_PUBLIC_IPV6]:51820
+# Endpoint = your-dynamic-dns.example.com:51820
+Endpoint = [<VPN_SERVER_PUBLIC_IPV6>]:51820
+
+# Full tunnel dual-stack:
+# Route all IPv4 and IPv6 traffic through the VPN tunnel.
+AllowedIPs = 0.0.0.0/0, ::/0
+
+# Helps keep the connection alive behind NAT/mobile networks
+PersistentKeepalive = 25
